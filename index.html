@@ -595,6 +595,68 @@ input,select,textarea{outline:none;font-family:inherit}
 .ann-shared-chip{display:inline-flex;align-items:center;gap:4px;font-size:10px;font-weight:700;padding:2px 7px;border-radius:6px;white-space:nowrap;margin-left:2px}
 .ann-shared-chip.wa{background:#e8f8ef;color:#1a9e52;border:1px solid #b2e8c8}
 .ann-shared-chip.sms{background:#e8f0fb;color:#2563eb;border:1px solid #bdd1f8}
+
+/* ══ AI ASSISTANT ══ */
+.ai-notif-dot{position:absolute;top:-3px;right:-3px;width:8px;height:8px;background:#c0392b;border-radius:50%;border:2px solid #111;animation:ai-pulse 2s infinite}
+@keyframes ai-pulse{0%,100%{opacity:1;transform:scale(1)}50%{opacity:.7;transform:scale(1.2)}}
+
+/* Panel */
+.ai-panel{position:fixed;top:0;right:0;width:380px;height:100vh;background:#fff;border-left:1.5px solid #e8e8e8;box-shadow:-8px 0 40px rgba(0,0,0,.1);z-index:8000;display:flex;flex-direction:column;transform:translateX(100%);transition:transform .3s cubic-bezier(.4,0,.2,1)}
+.ai-panel.open{transform:translateX(0)}
+.ai-panel-header{padding:18px 20px 14px;border-bottom:1.5px solid #f0f0f0;display:flex;align-items:center;gap:10px;flex-shrink:0}
+.ai-panel-avatar{width:34px;height:34px;border-radius:10px;background:linear-gradient(135deg,#c0392b,#922b21);display:flex;align-items:center;justify-content:center;flex-shrink:0;box-shadow:0 4px 12px rgba(192,57,43,.3)}
+.ai-panel-title{font-size:14px;font-weight:800;color:#111;letter-spacing:-.01em}
+.ai-panel-subtitle{font-size:11px;color:#aaa;margin-top:1px}
+.ai-panel-close{margin-left:auto;width:28px;height:28px;border-radius:7px;border:none;background:#f5f5f5;color:#888;cursor:pointer;display:flex;align-items:center;justify-content:center;font-size:14px;transition:all .15s}
+.ai-panel-close:hover{background:#eee;color:#333}
+.ai-context-bar{padding:8px 16px;background:#fafafa;border-bottom:1px solid #f0f0f0;display:flex;align-items:center;gap:6px;font-size:11px;color:#aaa;flex-shrink:0}
+.ai-context-pill{background:#fff;border:1px solid #e8e8e8;border-radius:5px;padding:2px 8px;font-size:10px;font-weight:700;color:#555}
+
+/* Messages */
+.ai-messages{flex:1;overflow-y:auto;padding:16px;display:flex;flex-direction:column;gap:12px;scroll-behavior:smooth}
+.ai-msg{display:flex;flex-direction:column;gap:4px;animation:msgIn .2s ease}
+@keyframes msgIn{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:translateY(0)}}
+.ai-msg.user{align-items:flex-end}
+.ai-msg.assistant{align-items:flex-start}
+.ai-bubble{max-width:88%;padding:10px 13px;border-radius:12px;font-size:13px;line-height:1.55;word-break:break-word}
+.ai-msg.user .ai-bubble{background:#c0392b;color:#fff;border-radius:12px 12px 3px 12px}
+.ai-msg.assistant .ai-bubble{background:#f5f4f0;color:#222;border-radius:3px 12px 12px 12px;border:1px solid #ece9e4}
+.ai-msg-time{font-size:10px;color:#bbb;padding:0 4px}
+.ai-typing{display:flex;align-items:center;gap:5px;padding:10px 13px;background:#f5f4f0;border-radius:3px 12px 12px 12px;border:1px solid #ece9e4;width:fit-content}
+.ai-typing span{width:6px;height:6px;background:#bbb;border-radius:50%;animation:typing .9s infinite}
+.ai-typing span:nth-child(2){animation-delay:.2s}
+.ai-typing span:nth-child(3){animation-delay:.4s}
+@keyframes typing{0%,60%,100%{transform:translateY(0);opacity:.4}30%{transform:translateY(-4px);opacity:1}}
+
+/* Actions in bubble */
+.ai-action-row{display:flex;flex-wrap:wrap;gap:6px;margin-top:10px}
+.ai-action-btn{padding:6px 12px;border-radius:7px;border:1.5px solid #c0392b;background:#fff5f3;color:#c0392b;font-size:11px;font-weight:700;cursor:pointer;transition:all .15s;display:flex;align-items:center;gap:5px}
+.ai-action-btn:hover{background:#c0392b;color:#fff}
+.ai-action-btn.secondary{border-color:#e8e8e8;background:#fafafa;color:#555}
+.ai-action-btn.secondary:hover{background:#f0f0f0;color:#333}
+.ai-stat-row{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:10px}
+.ai-stat-card{background:#fff;border:1.5px solid #e8e8e8;border-radius:8px;padding:8px 10px}
+.ai-stat-val{font-size:18px;font-weight:800;color:#111;font-family:Georgia,serif}
+.ai-stat-label{font-size:10px;color:#aaa;margin-top:1px}
+.ai-alert-row{background:#fff8e6;border:1px solid #fde8b0;border-radius:8px;padding:8px 10px;margin-top:8px;font-size:12px;color:#7d5a00;display:flex;align-items:flex-start;gap:7px}
+.ai-list-item{display:flex;align-items:center;gap:8px;padding:6px 0;border-bottom:1px solid #f5f5f5;font-size:12px;color:#444}
+.ai-list-item:last-child{border:none}
+.ai-list-dot{width:6px;height:6px;background:#c0392b;border-radius:50%;flex-shrink:0}
+
+/* Input */
+.ai-input-area{padding:12px 16px;border-top:1.5px solid #f0f0f0;flex-shrink:0;background:#fff}
+.ai-suggestions{display:flex;flex-wrap:wrap;gap:5px;margin-bottom:10px}
+.ai-sug{padding:5px 10px;background:#fafafa;border:1px solid #e8e8e8;border-radius:20px;font-size:11px;color:#666;cursor:pointer;transition:all .15s;white-space:nowrap}
+.ai-sug:hover{background:#fdf0ee;border-color:#f5c6bc;color:#c0392b}
+.ai-input-row{display:flex;gap:8px;align-items:flex-end}
+.ai-input{flex:1;padding:9px 12px;border:1.5px solid #e8e8e8;border-radius:10px;font-size:13px;font-family:inherit;resize:none;min-height:38px;max-height:100px;outline:none;transition:border .15s;line-height:1.4}
+.ai-input:focus{border-color:#c0392b}
+.ai-send-btn{width:36px;height:36px;border-radius:9px;border:none;background:#c0392b;color:#fff;cursor:pointer;display:flex;align-items:center;justify-content:center;transition:all .15s;flex-shrink:0}
+.ai-send-btn:hover{background:#a93226;transform:scale(1.05)}
+.ai-send-btn:disabled{background:#e8e8e8;cursor:not-allowed;transform:none}
+
+/* Proactive alert badge */
+.ai-alert-badge{position:absolute;top:-4px;right:-4px;min-width:16px;height:16px;background:#e67e22;border-radius:8px;border:2px solid #111;font-size:9px;font-weight:800;color:#fff;display:flex;align-items:center;justify-content:center;padding:0 3px}
 </style>
 </head>
 <body>
@@ -723,6 +785,7 @@ input,select,textarea{outline:none;font-family:inherit}
 <!-- MAIN -->
 <div class="main-content" id="main-content">
 
+
 <!-- ═══ DOCUMENTOS ═══ -->
 <div class="tab-panel active" id="section-docs">
   <div class="topbar">
@@ -731,6 +794,7 @@ input,select,textarea{outline:none;font-family:inherit}
       <button class="btn-secondary">Exportar</button>
       <button class="btn-secondary" onclick="openFolderModal()" style="display:inline-flex;align-items:center;gap:6px"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 19a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h5l2 3h9a2 2 0 0 1 2 2z"/></svg> Nueva Carpeta</button>
       <button class="btn-primary" onclick="openUploadModal()" style="display:inline-flex;align-items:center;gap:6px"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="17 8 12 3 7 8"/><line x1="12" y1="3" x2="12" y2="15"/></svg> Subir Archivo</button>
+      <button onclick="toggleAIPanel()" style="display:inline-flex;align-items:center;gap:7px;padding:7px 14px;background:#111;border:none;border-radius:8px;color:#fff;font-size:12px;font-weight:700;cursor:pointer;transition:background .15s;position:relative" onmouseover="this.style.background='#c0392b'" onmouseout="this.style.background='#111'"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M9.663 17h4.673M12 3v1m6.364 1.636l-.707.707M21 12h-1M4 12H3m3.343-5.657l-.707-.707m2.828 9.9a5 5 0 1 1 7.072 0l-.548.547A3.374 3.374 0 0 0 14 18.469V19a2 2 0 1 1-4 0v-.531c0-.895-.356-1.754-.988-2.386l-.548-.547z"/></svg> Asistente IA <span class="ai-alert-badge" id="aiAlertBadge" style="position:absolute;top:-5px;right:-5px;min-width:16px;height:16px;background:#e67e22;border-radius:8px;border:2px solid #111;font-size:9px;font-weight:800;color:#fff;display:flex;align-items:center;justify-content:center;padding:0 3px;animation:ai-pulse 2s infinite">3</span></button>
     </div>
   </div>
   <div class="page">
@@ -810,7 +874,8 @@ input,select,textarea{outline:none;font-family:inherit}
 <div class="tab-panel" id="section-upload">
   <div class="topbar">
     <div class="topbar-left"><div class="topbar-title">Subir Archivo</div></div>
-    <div class="topbar-actions"><button class="btn-secondary" onclick="switchSection('docs',null)">← Volver</button></div>
+    <div class="topbar-actions"><button class="btn-secondary" onclick="switchSection('docs',null)">← Volver</button>
+      <button onclick="toggleAIPanel()" style="display:inline-flex;align-items:center;gap:7px;padding:7px 14px;background:#111;border:none;border-radius:8px;color:#fff;font-size:12px;font-weight:700;cursor:pointer;transition:background .15s;position:relative" onmouseover="this.style.background='#c0392b'" onmouseout="this.style.background='#111'"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M9.663 17h4.673M12 3v1m6.364 1.636l-.707.707M21 12h-1M4 12H3m3.343-5.657l-.707-.707m2.828 9.9a5 5 0 1 1 7.072 0l-.548.547A3.374 3.374 0 0 0 14 18.469V19a2 2 0 1 1-4 0v-.531c0-.895-.356-1.754-.988-2.386l-.548-.547z"/></svg> Asistente IA <span class="ai-alert-badge" class="ai-alert-badge-extra" style="position:absolute;top:-5px;right:-5px;min-width:16px;height:16px;background:#e67e22;border-radius:8px;border:2px solid #111;font-size:9px;font-weight:800;color:#fff;display:flex;align-items:center;justify-content:center;padding:0 3px;animation:ai-pulse 2s infinite">3</span></button></div>
   </div>
   <div class="page">
     <div class="upload-layout">
@@ -855,7 +920,8 @@ input,select,textarea{outline:none;font-family:inherit}
 <div class="tab-panel" id="section-announcements">
   <div class="topbar">
     <div class="topbar-left"><div class="topbar-title" style="display:flex;align-items:center;gap:8px"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 8A6 6 0 0 0 6 8c0 7-3 9-3 9h18s-3-2-3-9"/><path d="M13.73 21a2 2 0 0 1-3.46 0"/></svg> Avisos</div></div>
-    <div class="topbar-actions"><button class="btn-primary" onclick="openAnnModal()" style="display:inline-flex;align-items:center;gap:6px"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M11 4H4a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2v-7"/><path d="M18.5 2.5a2.121 2.121 0 0 1 3 3L12 15l-4 1 1-4 9.5-9.5z"/></svg> Nuevo Aviso</button></div>
+    <div class="topbar-actions"><button class="btn-primary" onclick="openAnnModal()" style="display:inline-flex;align-items:center;gap:6px"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M11 4H4a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2v-7"/><path d="M18.5 2.5a2.121 2.121 0 0 1 3 3L12 15l-4 1 1-4 9.5-9.5z"/></svg> Nuevo Aviso</button>
+      <button onclick="toggleAIPanel()" style="display:inline-flex;align-items:center;gap:7px;padding:7px 14px;background:#111;border:none;border-radius:8px;color:#fff;font-size:12px;font-weight:700;cursor:pointer;transition:background .15s;position:relative" onmouseover="this.style.background='#c0392b'" onmouseout="this.style.background='#111'"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M9.663 17h4.673M12 3v1m6.364 1.636l-.707.707M21 12h-1M4 12H3m3.343-5.657l-.707-.707m2.828 9.9a5 5 0 1 1 7.072 0l-.548.547A3.374 3.374 0 0 0 14 18.469V19a2 2 0 1 1-4 0v-.531c0-.895-.356-1.754-.988-2.386l-.548-.547z"/></svg> Asistente IA <span class="ai-alert-badge" class="ai-alert-badge-extra" style="position:absolute;top:-5px;right:-5px;min-width:16px;height:16px;background:#e67e22;border-radius:8px;border:2px solid #111;font-size:9px;font-weight:800;color:#fff;display:flex;align-items:center;justify-content:center;padding:0 3px;animation:ai-pulse 2s infinite">3</span></button></div>
   </div>
   <div class="page">
 
@@ -943,6 +1009,7 @@ input,select,textarea{outline:none;font-family:inherit}
         <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="12" y1="11" x2="12" y2="17"/><line x1="9" y1="14" x2="15" y2="14"/></svg>
         Nuevo Checklist
       </button>
+      <button onclick="toggleAIPanel()" style="display:inline-flex;align-items:center;gap:7px;padding:7px 14px;background:#111;border:none;border-radius:8px;color:#fff;font-size:12px;font-weight:700;cursor:pointer;transition:background .15s;position:relative" onmouseover="this.style.background='#c0392b'" onmouseout="this.style.background='#111'"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M9.663 17h4.673M12 3v1m6.364 1.636l-.707.707M21 12h-1M4 12H3m3.343-5.657l-.707-.707m2.828 9.9a5 5 0 1 1 7.072 0l-.548.547A3.374 3.374 0 0 0 14 18.469V19a2 2 0 1 1-4 0v-.531c0-.895-.356-1.754-.988-2.386l-.548-.547z"/></svg> Asistente IA <span class="ai-alert-badge" class="ai-alert-badge-extra" style="position:absolute;top:-5px;right:-5px;min-width:16px;height:16px;background:#e67e22;border-radius:8px;border:2px solid #111;font-size:9px;font-weight:800;color:#fff;display:flex;align-items:center;justify-content:center;padding:0 3px;animation:ai-pulse 2s infinite">3</span></button>
     </div>
   </div>
   <div class="page">
@@ -1054,6 +1121,7 @@ input,select,textarea{outline:none;font-family:inherit}
         <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M16 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="8.5" cy="7" r="4"/><line x1="20" y1="8" x2="20" y2="14"/><line x1="23" y1="11" x2="17" y2="11"/></svg>
         Nuevo Usuario
       </button>
+      <button onclick="toggleAIPanel()" style="display:inline-flex;align-items:center;gap:7px;padding:7px 14px;background:#111;border:none;border-radius:8px;color:#fff;font-size:12px;font-weight:700;cursor:pointer;transition:background .15s" onmouseover="this.style.background='#c0392b'" onmouseout="this.style.background='#111'"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M9.663 17h4.673M12 3v1m6.364 1.636l-.707.707M21 12h-1M4 12H3m3.343-5.657l-.707-.707m2.828 9.9a5 5 0 1 1 7.072 0l-.548.547A3.374 3.374 0 0 0 14 18.469V19a2 2 0 1 1-4 0v-.531c0-.895-.356-1.754-.988-2.386l-.548-.547z"/></svg> Asistente IA</button>
     </div>
   </div>
   <div class="page">
@@ -1202,6 +1270,7 @@ input,select,textarea{outline:none;font-family:inherit}
         <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M16 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="8.5" cy="7" r="4"/><line x1="20" y1="8" x2="20" y2="14"/><line x1="23" y1="11" x2="17" y2="11"/></svg>
         Nuevo Empleado
       </button>
+      <button onclick="toggleAIPanel()" style="display:inline-flex;align-items:center;gap:7px;padding:7px 14px;background:#111;border:none;border-radius:8px;color:#fff;font-size:12px;font-weight:700;cursor:pointer;transition:background .15s" onmouseover="this.style.background='#c0392b'" onmouseout="this.style.background='#111'"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M9.663 17h4.673M12 3v1m6.364 1.636l-.707.707M21 12h-1M4 12H3m3.343-5.657l-.707-.707m2.828 9.9a5 5 0 1 1 7.072 0l-.548.547A3.374 3.374 0 0 0 14 18.469V19a2 2 0 1 1-4 0v-.531c0-.895-.356-1.754-.988-2.386l-.548-.547z"/></svg> Asistente IA</button>
     </div>
   </div>
 
@@ -1385,7 +1454,7 @@ input,select,textarea{outline:none;font-family:inherit}
 
       <!-- Tipo -->
       <label class="form-label">Tipo</label>
-      <select class="form-input">
+      <select class="form-input" id="annTipo">
         <option>Aviso general</option>
         <option>Urgente</option>
         <option>Recordatorio</option>
@@ -1394,11 +1463,11 @@ input,select,textarea{outline:none;font-family:inherit}
 
       <!-- Título -->
       <label class="form-label">Título del aviso</label>
-      <input class="form-input" type="text" placeholder="ej. Reunión obligatoria el viernes…"/>
+      <input class="form-input" id="annTitulo" type="text" placeholder="ej. Reunión obligatoria el viernes…"/>
 
       <!-- Contenido -->
       <label class="form-label">Contenido</label>
-      <textarea class="form-input form-textarea" style="min-height:90px" placeholder="Escribe el mensaje completo…"></textarea>
+      <textarea class="form-input form-textarea" id="annContenido" style="min-height:90px" placeholder="Escribe el mensaje completo…"></textarea>
 
       <!-- Visible para -->
       <label class="form-label">Visible para</label>
@@ -3291,6 +3360,280 @@ function sendShareModal(){
   showToast(`Aviso enviado por ${label} a: ${names}`);
 }
 
+
+/* ══════════ AI ASSISTANT ══════════ */
+let aiOpen = false;
+let aiTyping = false;
+
+const AI_RESPONSES = {
+  // Crear aviso
+  aviso: {
+    detect: msg => /aviso|anuncio|comunicado|notif/i.test(msg),
+    handle: (msg) => {
+      // Extract key info from message
+      const isLongBeach = /long beach/i.test(msg);
+      const isBiloxi   = /biloxi/i.test(msg);
+      const isUrgent   = /urgent|urgente/i.test(msg);
+      const loc = isLongBeach ? 'Long Beach' : isBiloxi ? 'Biloxi' : 'todas las locaciones';
+      const tipo = isUrgent ? 'Urgente' : 'Aviso general';
+      // Build draft
+      let titulo = '';
+      let cuerpo = '';
+      if(/horario|schedule/i.test(msg)){
+        titulo = 'Actualización de horarios — ' + new Date().toLocaleDateString('es-MX',{month:'long',day:'numeric'});
+        cuerpo = `Estimado equipo de ${loc}:\n\nLes informamos que habrá un ajuste en los horarios programados para esta semana. Por favor revisen el sistema para confirmar su turno actualizado.\n\nCualquier duda, contactar directamente al gerente de turno.\n\n— Administración Juan's Restaurants`;
+      } else if(/uniforme/i.test(msg)){
+        titulo = 'Recordatorio: Uso correcto del uniforme';
+        cuerpo = `A partir de la próxima semana se aplicará el protocolo completo de uniforme para todo el personal de ${loc}. Esto incluye gafete, zapatos antiderrapantes y la camisa de la temporada vigente.\n\nGracias por su cooperación.\n\n— RRHH Juan's Restaurants`;
+      } else {
+        titulo = 'Aviso importante — ' + new Date().toLocaleDateString('es-MX',{weekday:'long'});
+        cuerpo = `Estimado equipo${loc !== 'todas las locaciones' ? ' de ' + loc : ''}:\n\nLes comunicamos una actualización importante de operaciones. Por favor leer con atención y confirmar recibo.\n\n— Administración Juan's Restaurants`;
+      }
+      return {
+        type: 'aviso_draft',
+        loc, tipo, titulo, cuerpo,
+        html: `
+          <div>Listo — generé un borrador de aviso para <strong>${loc}</strong>:</div>
+          <div style="background:#fff;border:1.5px solid #e8e8e8;border-radius:8px;padding:10px 12px;margin-top:8px">
+            <div style="font-size:10px;font-weight:700;color:#aaa;text-transform:uppercase;margin-bottom:4px">${tipo}</div>
+            <div style="font-size:13px;font-weight:700;color:#111;margin-bottom:6px">${titulo}</div>
+            <div style="font-size:12px;color:#666;line-height:1.5;white-space:pre-line">${cuerpo.substring(0,120)}…</div>
+          </div>
+          <div class="ai-action-row">
+            <button class="ai-action-btn" onclick="aiOpenAviso('${tipo}','${titulo.replace(/'/g,"\\'")}','${cuerpo.replace(/'/g,"\\'").replace(/\n/g,'\\n')}')">
+              <svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M11 4H4a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2v-7"/><path d="M18.5 2.5a2.121 2.121 0 0 1 3 3L12 15l-4 1 1-4 9.5-9.5z"/></svg>
+              Revisar y publicar
+            </button>
+            <button class="ai-action-btn secondary" onclick="aiDismiss(this)">Descartar</button>
+          </div>`
+      };
+    }
+  },
+  // Empleados pendientes
+  empleados: {
+    detect: msg => /emplead|onboard|pendient|incompleto|contrat/i.test(msg),
+    handle: () => ({
+      type: 'data',
+      html: `
+        <div>Aquí está el estado de onboarding de esta semana:</div>
+        <div class="ai-stat-row">
+          <div class="ai-stat-card"><div class="ai-stat-val">12</div><div class="ai-stat-label">Empleados activos</div></div>
+          <div class="ai-stat-card"><div class="ai-stat-val" style="color:#e67e22">4</div><div class="ai-stat-label">Onboarding pendiente</div></div>
+        </div>
+        <div style="margin-top:10px;font-size:11px;font-weight:700;color:#aaa;text-transform:uppercase;margin-bottom:6px">Sin completar</div>
+        <div class="ai-list-item"><span class="ai-list-dot"></span>Roberto Vega — Contrato sin firmar</div>
+        <div class="ai-list-item"><span class="ai-list-dot"></span>Patricia Solis — Documentos faltantes</div>
+        <div class="ai-list-item"><span class="ai-list-dot"></span>Marcos Núñez — Sin confirmar turno</div>
+        <div class="ai-list-item"><span class="ai-list-dot"></span>Daniela Ríos — Foto de perfil pendiente</div>
+        <div class="ai-action-row">
+          <button class="ai-action-btn" onclick="switchSection('employees',null);toggleAIPanel()">Ver en Empleados</button>
+          <button class="ai-action-btn secondary" onclick="aiSendMsg('Envía recordatorio a los 4 pendientes por WhatsApp')">Enviar recordatorio</button>
+        </div>`
+    })
+  },
+  // Checklists
+  checklists: {
+    detect: msg => /checklist|check|turno|complet/i.test(msg),
+    handle: () => ({
+      type: 'data',
+      html: `
+        <div>Estado de checklists — semana actual:</div>
+        <div class="ai-stat-row">
+          <div class="ai-stat-card"><div class="ai-stat-val" style="color:#27ae60">94%</div><div class="ai-stat-label">Biloxi</div></div>
+          <div class="ai-stat-card"><div class="ai-stat-val" style="color:#e67e22">78%</div><div class="ai-stat-label">Long Beach</div></div>
+        </div>
+        <div class="ai-alert-row">
+          <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M10.29 3.86L1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0z"/><line x1="12" y1="9" x2="12" y2="13"/><line x1="12" y1="17" x2="12.01" y2="17"/></svg>
+          <div>Long Beach ha fallado la sección de <strong>revisión de equipo</strong> 3 veces esta semana en turno de apertura.</div>
+        </div>
+        <div class="ai-action-row">
+          <button class="ai-action-btn" onclick="switchSection('checklists',null);toggleAIPanel()">Ver checklists</button>
+          <button class="ai-action-btn secondary" onclick="aiSendMsg('Crea un aviso para Long Beach sobre revisión de equipo')">Crear aviso</button>
+        </div>`
+    })
+  },
+  // Contratos
+  contratos: {
+    detect: msg => /contrat|venc|expir|renov/i.test(msg),
+    handle: () => ({
+      type: 'alert',
+      html: `
+        <div>Encontré <strong>3 contratos</strong> que vencen en los próximos 7 días:</div>
+        <div class="ai-list-item"><span class="ai-list-dot"></span><div><div>Carlos Mendoza · Long Beach</div><div style="font-size:10px;color:#e67e22;font-weight:700">Vence en 3 días</div></div></div>
+        <div class="ai-list-item"><span class="ai-list-dot"></span><div><div>Laura Reyes · Biloxi</div><div style="font-size:10px;color:#e67e22;font-weight:700">Vence en 5 días</div></div></div>
+        <div class="ai-list-item"><span class="ai-list-dot"></span><div><div>Miguel Torres · Saucier</div><div style="font-size:10px;color:#aaa;font-weight:700">Vence en 7 días</div></div></div>
+        <div class="ai-action-row">
+          <button class="ai-action-btn" onclick="aiSendMsg('Prepara los 3 contratos renovados para firma')">Preparar renovaciones</button>
+          <button class="ai-action-btn secondary" onclick="switchSection('employees',null);toggleAIPanel()">Ver en Empleados</button>
+        </div>`
+    })
+  },
+  // Recordatorio / envío
+  recordatorio: {
+    detect: msg => /recordatorio|remind|envi[aá]|noti/i.test(msg),
+    handle: (msg) => {
+      const isWA = /whatsapp|wa/i.test(msg);
+      const isSMS = /sms/i.test(msg);
+      const channel = isWA ? 'WhatsApp' : isSMS ? 'SMS' : 'WhatsApp y SMS';
+      return {
+        type: 'confirm',
+        html: `
+          <div>Entendido. Voy a preparar un recordatorio por <strong>${channel}</strong> para los 4 empleados con onboarding pendiente.</div>
+          <div style="background:#f5f4f0;border-radius:8px;padding:10px 12px;margin-top:8px;font-size:12px;color:#555;line-height:1.5;font-style:italic">
+            "Hola [nombre], te recordamos que tienes pasos pendientes en tu proceso de ingreso a Juan's Restaurants. Por favor accede al portal o contacta a tu gerente. 📋"
+          </div>
+          <div class="ai-action-row">
+            <button class="ai-action-btn" onclick="aiConfirmSend(this,'${channel}')">Enviar a los 4</button>
+            <button class="ai-action-btn secondary" onclick="aiDismiss(this)">Cancelar</button>
+          </div>`
+      };
+    }
+  }
+};
+
+function toggleAIPanel(){
+  aiOpen = !aiOpen;
+  const panel = document.getElementById('aiPanel');
+  panel.classList.toggle('open', aiOpen);
+  if(aiOpen){
+    // Clear alert badge
+    const badge = document.getElementById('aiAlertBadge');
+    if(badge) badge.style.display='none';
+    // Load initial state if empty
+    if(document.getElementById('aiMessages').children.length === 0){
+      aiShowWelcome();
+    }
+    setTimeout(()=>document.getElementById('aiInput').focus(),300);
+  }
+}
+
+function aiShowWelcome(){
+  const now = new Date().toLocaleTimeString('es-MX',{hour:'2-digit',minute:'2-digit'});
+  // Greeting
+  aiAddMsg('assistant', `Hola María 👋 Soy tu asistente de operaciones para <strong>Juan's Restaurants</strong>. Tengo acceso a tus 7 locaciones y módulos activos.<br><br>¿En qué te ayudo hoy?`, now);
+  // Proactive alert after delay
+  setTimeout(()=>{
+    aiAddMsg('assistant', `<div style="display:flex;align-items:center;gap:7px;margin-bottom:6px"><span style="background:#fff8e6;border:1px solid #fde8b0;border-radius:6px;padding:2px 8px;font-size:10px;font-weight:800;color:#7d5a00">⚠ ALERTA PROACTIVA</span></div>Detecté <strong>3 contratos que vencen esta semana</strong> y Long Beach tuvo incidencias repetidas en checklists de apertura.<div class="ai-action-row"><button class="ai-action-btn" onclick="aiSendMsg('Contratos por vencer')">Ver contratos</button><button class="ai-action-btn secondary" onclick="aiSendMsg('Estado de checklists')">Ver checklists</button></div>`,
+    new Date().toLocaleTimeString('es-MX',{hour:'2-digit',minute:'2-digit'}));
+  }, 900);
+}
+
+function aiUpdateContext(){
+  const sectionMap = {
+    'section-docs':'Archivos','section-upload':'Subir Archivo',
+    'section-announcements':'Avisos','section-checklists':'Checklists',
+    'section-employees':'Empleados','section-users':'Usuarios',
+    'section-recipes':'Recetas','section-reviews':'Reseñas'
+  };
+  const active = document.querySelector('.tab-panel.active');
+  const label = active ? (sectionMap[active.id] || 'Dashboard') : 'Dashboard';
+  const pill = document.getElementById('aiContextPill');
+  if(pill) pill.textContent = label;
+}
+
+function aiSend(){
+  const input = document.getElementById('aiInput');
+  const msg = input.value.trim();
+  if(!msg || aiTyping) return;
+  input.value = '';
+  input.style.height = 'auto';
+  aiSendMsg(msg);
+}
+
+function aiSendMsg(msg){
+  const now = new Date().toLocaleTimeString('es-MX',{hour:'2-digit',minute:'2-digit'});
+  aiAddMsg('user', msg, now);
+  aiUpdateContext();
+  aiTyping = true;
+  document.getElementById('aiSendBtn').disabled = true;
+  // Show typing
+  const typingEl = document.createElement('div');
+  typingEl.className = 'ai-msg assistant';
+  typingEl.id = 'aiTypingEl';
+  typingEl.innerHTML = '<div class="ai-typing"><span></span><span></span><span></span></div>';
+  document.getElementById('aiMessages').appendChild(typingEl);
+  aiScrollBottom();
+  // Find response
+  setTimeout(()=>{
+    typingEl.remove();
+    const resp = aiGetResponse(msg);
+    aiAddMsg('assistant', resp, new Date().toLocaleTimeString('es-MX',{hour:'2-digit',minute:'2-digit'}));
+    aiTyping = false;
+    document.getElementById('aiSendBtn').disabled = false;
+  }, 1000 + Math.random()*600);
+}
+
+function aiGetResponse(msg){
+  for(const key of Object.keys(AI_RESPONSES)){
+    const r = AI_RESPONSES[key];
+    if(r.detect(msg)){
+      const result = r.handle(msg);
+      return result.html;
+    }
+  }
+  // Fallback
+  return `Entendido. Procesando tu solicitud sobre: <em>"${msg}"</em>.<br><br>Esta funcionalidad estará disponible en la versión conectada a tu base de datos en Supabase.`;
+}
+
+function aiAddMsg(role, html, time){
+  const msgs = document.getElementById('aiMessages');
+  const div = document.createElement('div');
+  div.className = 'ai-msg ' + role;
+  div.innerHTML = `<div class="ai-bubble">${html}</div><div class="ai-msg-time">${time}</div>`;
+  msgs.appendChild(div);
+  aiScrollBottom();
+}
+
+function aiScrollBottom(){
+  const msgs = document.getElementById('aiMessages');
+  setTimeout(()=>msgs.scrollTop = msgs.scrollHeight, 50);
+}
+
+function aiSendSuggestion(el){
+  aiSendMsg(el.textContent.replace(/^[^\w]+/,'').trim());
+}
+
+function aiOpenAviso(tipo, titulo, cuerpo){
+  // Navigate to announcements section
+  switchSection('announcements', null);
+  // Open ann modal
+  setTimeout(()=>{
+    openAnnModal();
+    setTimeout(()=>{
+      // Pre-fill fields
+      const tipoSel = document.getElementById('annTipo');
+      if(tipoSel){
+        for(let o of tipoSel.options){ if(o.text === tipo){ tipoSel.value = o.value; break; } }
+      }
+      const titEl = document.getElementById('annTitulo');
+      if(titEl) titEl.value = titulo;
+      const contEl = document.getElementById('annContenido');
+      if(contEl) contEl.value = cuerpo.replace(/\\n/g,'\n');
+      // Toast
+      showToast('✦ Borrador generado por el Asistente IA');
+    }, 300);
+  }, 200);
+  // Close panel
+  aiOpen = false;
+  document.getElementById('aiPanel').classList.remove('open');
+}
+
+function aiConfirmSend(btn, channel){
+  btn.closest('.ai-action-row').innerHTML = `<span style="font-size:12px;color:#27ae60;font-weight:700">✓ Recordatorio enviado por ${channel} a 4 empleados</span>`;
+  showToast(`Recordatorio enviado por ${channel}`);
+}
+
+function aiDismiss(btn){
+  btn.closest('.ai-action-row').innerHTML = `<span style="font-size:11px;color:#bbb">Descartado</span>`;
+}
+
+// Update context pill when switching sections
+const _origSwitch = window.switchSection;
+window.switchSection = function(section, sub){
+  if(_origSwitch) _origSwitch(section, sub);
+  aiUpdateContext();
+};
+
 function openFeedbackModal(){
   fbType = 'bug';
   document.getElementById('fbBugBtn').classList.add('active');
@@ -3414,6 +3757,43 @@ function fbSend(){
       <button class="share-btn-send" id="share-btn-send" onclick="sendShareModal()">
         <span id="share-btn-icon"></span>
         <span id="share-btn-label">Enviar</span>
+      </button>
+    </div>
+  </div>
+</div>
+
+
+<!-- ══════════════ AI ASSISTANT PANEL ══════════════ -->
+<div class="ai-panel" id="aiPanel">
+  <div class="ai-panel-header">
+    <div class="ai-panel-avatar">
+      <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="rgba(255,255,255,.9)" stroke-width="2.5"><path d="M9.663 17h4.673M12 3v1m6.364 1.636l-.707.707M21 12h-1M4 12H3m3.343-5.657l-.707-.707m2.828 9.9a5 5 0 1 1 7.072 0l-.548.547A3.374 3.374 0 0 0 14 18.469V19a2 2 0 1 1-4 0v-.531c0-.895-.356-1.754-.988-2.386l-.548-.547z"/></svg>
+    </div>
+    <div>
+      <div class="ai-panel-title">Asistente Juan's</div>
+      <div class="ai-panel-subtitle">Operaciones · Long Beach, Biloxi +5</div>
+    </div>
+    <button class="ai-panel-close" onclick="toggleAIPanel()">✕</button>
+  </div>
+  <div class="ai-context-bar" id="aiContextBar">
+    <svg width="10" height="10" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="3"/><path d="M12 1v4M12 19v4M4.22 4.22l2.83 2.83M16.95 16.95l2.83 2.83M1 12h4M19 12h4M4.22 19.78l2.83-2.83M16.95 7.05l2.83-2.83"/></svg>
+    Contexto activo:
+    <span class="ai-context-pill" id="aiContextPill">Dashboard</span>
+  </div>
+  <div class="ai-messages" id="aiMessages"></div>
+  <div class="ai-input-area">
+    <div class="ai-suggestions" id="aiSuggestions">
+      <span class="ai-sug" onclick="aiSendSuggestion(this)">📢 Crear aviso</span>
+      <span class="ai-sug" onclick="aiSendSuggestion(this)">👥 Ver empleados pendientes</span>
+      <span class="ai-sug" onclick="aiSendSuggestion(this)">✅ Estado de checklists</span>
+      <span class="ai-sug" onclick="aiSendSuggestion(this)">📄 Contratos por vencer</span>
+    </div>
+    <div class="ai-input-row">
+      <textarea class="ai-input" id="aiInput" placeholder="Escribe una tarea o pregunta…" rows="1"
+        onkeydown="if(event.key==='Enter'&&!event.shiftKey){event.preventDefault();aiSend()}"
+        oninput="this.style.height='auto';this.style.height=Math.min(this.scrollHeight,100)+'px'"></textarea>
+      <button class="ai-send-btn" id="aiSendBtn" onclick="aiSend()">
+        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><line x1="22" y1="2" x2="11" y2="13"/><polygon points="22 2 15 22 11 13 2 9 22 2"/></svg>
       </button>
     </div>
   </div>
